@@ -1,0 +1,47 @@
+{% extends 'forms.html' %}
+
+{% block title %} Sign Up {% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-center align-items-center min-vh-100">
+    <div class="row w-100">
+        <div class="col-lg-5 col-md-7 mx-auto">
+            <div class="card shadow-lg border-0 rounded-3" style="background-color:gainsboro;">
+                <div class="card-body p-4">
+                    <h2 class="card-title text-center mb-4">Create an account</h2>
+                    <form method="POST" novalidate>
+                        {{ form.hidden_tag() }}
+
+                        <div class="mb-3">
+                            <label for="username" class="form-label">{{ form.username.label }}</label>
+                            {{ form.username(class="form-control", id="username") }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">{{ form.email.label }}</label>
+                            {{ form.email(class="form-control", id="email") }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">{{ form.password1.label }}</label>
+                            {{ form.password1(class="form-control", id="password") }}
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="confirm_password" class="form-label">{{ form.password2.label }}</label>
+                            {{ form.password2(class="form-control", id="confirm_password") }}
+                        </div>
+
+                        <div class="d-grid mb-3">
+                            {{ form.submit(class="btn btn-primary btn-lg", value="Sign Up") }}
+                        </div>
+                        <p class="text-center text-muted">
+                            Already have an account? <a href="/login" class="text-decoration-none">Login</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

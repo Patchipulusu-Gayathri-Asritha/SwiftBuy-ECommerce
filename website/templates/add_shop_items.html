@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %} Add Shop Items {% endblock %}
+
+{% block body %}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card shadow-lg p-4 rounded-3 bg-white">
+                <div class="card-body">
+                    <h2 class="card-title text-center mb-4">Add a New Product</h2>
+                    <form action="" method="POST" enctype="multipart/form-data">
+                        {{ form.hidden_tag() }}
+
+                        <div class="mb-3">
+                            <label for="product_name" class="form-label">{{ form.product_name.label }}</label>
+                            {{ form.product_name(class="form-control", id="product_name") }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="previous_price" class="form-label">{{ form.previous_price.label }}</label>
+                            {{ form.previous_price(class="form-control", id="previous_price") }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="current_price" class="form-label">{{ form.current_price.label }}</label>
+                            {{ form.current_price(class="form-control", id="current_price") }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="in_stock" class="form-label">{{ form.in_stock.label }}</label>
+                            {{ form.in_stock(class="form-control", id="in_stock") }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="product_picture" class="form-label">{{ form.product_picture.label }}</label>
+                            {{ form.product_picture(class="form-control", id="product_picture") }}
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            {{ form.flash_sale(class="form-check-input", id="flash_sale") }}
+                            <label class="form-check-label" for="flash_sale">{{ form.flash_sale.label }}</label>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            {{ form.add_product(class="btn btn-primary btn-lg") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

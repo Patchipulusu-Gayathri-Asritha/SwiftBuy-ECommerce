@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %} {{item.product_name}} {% endblock %}
+
+{% block body %}
+<div class="container my-5 bg-white shadow-lg rounded-3">
+    <div class="row g-0">
+        <div class="col-md-6 d-flex justify-content-center align-items-center p-4">
+            <img src="{{ item.product_picture if item.product_picture.startswith('/') else '/' ~ item.product_picture }}"
+                alt="{{ item.product_name }}" class="img-fluid rounded-3 shadow-sm"
+                style="height: 400px; object-fit: contain;">
+        </div>
+
+        <div class="col-md-6 d-flex flex-column p-4">
+            <div class="flex-grow-1">
+                <h1 class="display-5 fw-bold">{{ item.product_name }}</h1>
+                <p class="lead text-muted">{{ item.description }}</p>
+
+                <hr class="my-3">
+
+                <div class="d-flex align-items-center mb-3">
+                    <span class="fs-2 fw-bold text-success">₹ {{ "{:,}".format(item.current_price) }}</span>
+                    {% if item.previous_price %}
+                    <strike class="text-muted ms-3 fs-5">₹ {{ "{:,}".format(item.previous_price) }}</strike>
+                    {% endif %}
+                </div>
+
+                {% if item.in_stock > 0 %}
+                <p class="text-danger">
+                    <small>Only {{ item.in_stock }} items left in stock.</small>
+                </p>
+                {% else %}
+                <p class="text-muted">
+                    <small>Currently out of stock.</small>
+                </p>
+                {% endif %}
+            </div>
+
+            <div class="mt-auto">
+                {% if item.in_stock > 0 %}
+                <a href="/add-to-cart/{{ item.id }}" class="btn btn-primary btn-lg w-100">
+                    Add to Cart
+                </a>
+                {% else %}
+                <button class="btn btn-secondary btn-lg w-100" disabled>
+                    Out of Stock
+                </button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

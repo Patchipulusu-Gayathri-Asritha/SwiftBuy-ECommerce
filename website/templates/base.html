@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.min.js"></script>
+
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4494/4494593.png">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/brands.min.css"
+    integrity="sha512-mXqwRsOznG7CS37KA7CLR1Fc72gfOgp7r8xaVdBKoBKhitcKI/mK+IamtZUf+FAkufXOvVTESu9lPsoQc+kFxg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://kit.fontawesome.com/e24507d923.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/all.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .content {
+      flex: 1;
+    }
+  </style>
+
+  <title>SwiftBuy | {% block title %} {% endblock %}</title>
+</head>
+
+<body style="background-color: #343434;">
+
+  <!-- navbar section -->
+  <nav class="navbar navbar-expand-lg" style="background-color: white;">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/" style="color: orange; font-size: 30px;">
+        <i class="fa-brands fa-swift"></i>
+      </a>
+
+      <a class="nav-link active" aria-current="page" href="/" style="font-size: 19px; font-weight: bolder;">SwiftBuy</a>
+
+
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      {% if current_user.is_authenticated %}
+      <span class="navbar-text mx-4 d-none d-lg-block">
+        <a class="nav-link" href="/profile/{{ current_user.id }}">Hello, <strong
+            class="text-capitalize">{{ current_user.username }}</strong></a>
+      </span>
+      {% endif %}
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <form class="d-flex mx-auto" role="search" action="/search" method="POST">
+          <input class="form-control me-2" name="search" type="search" placeholder="Search" aria-label="Search">
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+
+
+        <ul class="navbar-nav mb-2 mb-lg-0 align-items-center">
+          {% if current_user.is_authenticated and current_user.email == "admin1234@gmail.com" %}
+          <li class="nav-item mx-2">
+            <a class="btn btn-outline-success" href="/admin-page">
+              Admin Page
+            </a>
+          </li>
+          {% endif %}
+          <li class="nav-item mx-2">
+            {% if cart | length < 1 %}
+            <a class="nav-link" href="/cart">
+              <span class="badge bg-success me-1">0</span> Cart
+              <i class="fa-solid fa-cart-shopping"></i>
+            </a>
+            {% else %}
+            <a class="nav-link" href="/cart">
+              <span class="badge bg-success me-1">{{ cart | length }}</span> Cart
+              <i class="fa-solid fa-cart-shopping"></i>
+            </a>
+            {% endif %}
+          </li>
+
+          <li class="nav-item dropdown mx-2">
+            <a class="nav-link dropdown-toggle" href="#" role="button" id="profileDropdown" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              Account
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+              {% if current_user.is_authenticated %}
+              <li><a class="dropdown-item" href="/profile/{{ current_user.id }}">Profile <i
+                    class="fa-solid fa-user"></i></a></li>
+              <li><a class="dropdown-item" href="/orders">Orders <i class="fa-solid fa-truck-fast"></i></a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="/logout">Log Out <i class="fa-solid fa-right-from-bracket"></i></a>
+              </li>
+              {% else %}
+              <li><a class="dropdown-item" href="/login">Login <i class="fa-solid fa-right-to-bracket"></i></a></li>
+              {% endif %}
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="content">
+
+    {% for message in get_flashed_messages() %}
+
+    <div class="alert alert-success alert-dismissible fade show" role="alert" style="margin-top: 5px;">
+      <strong>{{ message }}</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+
+    </div>
+    {% endfor %}
+
+    {% block body %}
+
+
+    {% endblock %}
+
+  </div>
+
+
+  <footer class="container-fluid  text-center p-2 mt-5" style="background-color: orange; color: white;">
+    <a href="https://github.com/Frost-Codes" style="color: white;">SwiftBuy</a> | <span>
+      <i class="fa-sharp fa-regular fa-copyright"></i></span> 2023 All rights reserved
+
+  </footer>
+
+  <script src="{{ url_for( 'static', filename='js/owl.carousel.min.js') }}"></script>
+  <script src="{{ url_for( 'static', filename='js/all.min.js') }}"></script>
+  <script src="{{ url_for( 'static', filename='js/jquery.js') }}"></script>
+
+  <script src="{{ url_for( 'static', filename='js/myScript.js') }}"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Handle plus
+      document.querySelectorAll(".plus-cart").forEach(btn => {
+        btn.addEventListener("click", function () {
+          let id = this.getAttribute("pid");
+          let quantitySpan = this.parentElement.querySelector("#quantity");
+          let quantity = parseInt(quantitySpan.innerText);
+          let stock = parseInt(this.getAttribute("data-stock")); // Add this attribute in HTML
+
+          if (quantity < stock) {
+            fetch(`/pluscart?cart_id=${id}`)
+              .then(res => res.json())
+              .then(data => {
+                quantitySpan.innerText = data.quantity;
+                document.querySelector("#amount_tt").innerText = data.amount;
+                document.querySelector("#totalamount").innerText = data.total;
+              });
+          }
+        });
+      });
+
+      // Handle minus
+      document.querySelectorAll(".minus-cart").forEach(btn => {
+        btn.addEventListener("click", function () {
+          let id = this.getAttribute("pid");
+          let quantitySpan = this.parentElement.querySelector("#quantity");
+          let quantity = parseInt(quantitySpan.innerText);
+
+          if (quantity > 1) {
+            fetch(`/minuscart?cart_id=${id}`)
+              .then(res => res.json())
+              .then(data => {
+                quantitySpan.innerText = data.quantity;
+                document.querySelector("#amount_tt").innerText = data.amount;
+                document.querySelector("#totalamount").innerText = data.total;
+              });
+          }
+        });
+      });
+    });
+  </script>
+
+
+</body>
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %} Profile Page {% endblock %}
+
+{% block body %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <h1 class="text-white text-center mb-4">
+                Welcome, <span class="text-capitalize">{{ customer.username }}</span>!
+            </h1>
+            <div class="card bg-white shadow-sm rounded-3">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 border-end">
+                            <ul class="nav flex-column nav-pills">
+                                <li class="nav-item mb-2">
+                                    <a href="#" class="nav-link active">
+                                        <i class="bi bi-person-fill me-2"></i> Profile
+                                    </a>
+                                </li>
+                                <li class="nav-item mb-2">
+                                    <a href="/change-password/{{ customer.id }}" class="nav-link">
+                                        <i class="bi bi-key-fill me-2"></i> Change Password
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-9 mt-4 mt-md-0">
+                            <h2 class="mb-4">Your Information</h2>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Username</h5>
+                                            <p class="card-text text-muted">{{ customer.username }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Email</h5>
+                                            <p class="card-text text-muted">{{ customer.email }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
